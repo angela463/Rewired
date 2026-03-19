@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@300..800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: 251 244 232;
+  --blush: 241 178 187;
+  --mauve: 193 154 184;
+  --lavender: 209 194 227;
+  --sand: 224 201 163;
+  --amber: 219 165 93;
+  --champagne: 236 200 141;
+  --peach: 255 204 189;
+  --roseGold: 207 150 128;
+  --lilac: 176 140 210;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-zinc-900 antialiased;
+  font-family: Manrope, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+section {
+  scroll-margin-top: 92px;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(176, 140, 210, 0.7);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes rewiredDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1200;
+  }
+}
+
+@keyframes rewiredOrb {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.06);
+  }
+}
+
+@keyframes rewiredNode {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.hero-path {
+  animation: rewiredDash 9s linear infinite;
+}
+.hero-path2 {
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+.hero-path3 {
+  animation-duration: 15s;
+}
+.hero-path4 {
+  animation-duration: 18s;
+}
+
+.hero-orb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rewiredOrb 7s ease-in-out infinite;
+}
+.hero-orb2 {
+  animation-duration: 9s;
+  animation-delay: 300ms;
+}
+
+.hero-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rewiredNode 4.8s ease-in-out infinite;
+}
+.hero-node2 {
+  animation-duration: 6.2s;
+  animation-delay: 150ms;
+}
+.hero-node3 {
+  animation-duration: 5.4s;
+  animation-delay: 260ms;
+}
+
